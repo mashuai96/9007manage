@@ -1,0 +1,17 @@
+[Unit]
+Description=Turb GPT Free Register WebUI
+After=network-online.target mail-com-code-api.service
+Wants=network-online.target mail-com-code-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/f/code/AI/9007manage/turb-gpt-free-register
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/mnt/f/code/AI/9007manage/turb-gpt-free-register/.venv/bin/python /mnt/f/code/AI/9007manage/turb-gpt-free-register/web.py --host 127.0.0.1 --port 5000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
